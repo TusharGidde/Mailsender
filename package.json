@@ -1,0 +1,32 @@
+{
+  "name": "bulkmailer-monorepo",
+  "version": "1.0.0",
+  "description": "BulkMailer - Professional Email Campaign Platform",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "backend:dev": "cd backend && npm run dev",
+    "backend:start": "cd backend && npm start",
+    "backend:install": "cd backend && npm install",
+    "frontend:dev": "cd frontend && npm start",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:install": "cd frontend && npm install",
+    "install:all": "npm run backend:install && npm run frontend:install",
+    "build": "npm run frontend:build",
+    "start": "npm run backend:start",
+    "deploy:prepare": "npm run install:all && npm run build"
+  },
+  "keywords": [
+    "email",
+    "bulk-email",
+    "mern",
+    "react",
+    "nodejs",
+    "mongodb"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
