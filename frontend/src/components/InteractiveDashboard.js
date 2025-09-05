@@ -2,12 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Mail, 
-  Users, 
   TrendingUp, 
   Target, 
   CheckCircle, 
   XCircle, 
-  Clock, 
   BarChart3,
   PieChart,
   Activity,
@@ -34,7 +32,7 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [selectedTimeframe]);
+  }, [selectedTimeframe]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchDashboardData = async () => {
     try {

@@ -12,7 +12,7 @@ import EmailHistory from './components/EmailHistory';
 import EmailConfig from './components/EmailConfig';
 import InteractiveDashboard from './components/InteractiveDashboard';
 import AppPasswordGuide from './components/AppPasswordGuide';
-import { Mail, Settings, Clock, TrendingUp, Target, CheckCircle, BarChart3 } from 'lucide-react';
+import { Mail, Settings, Clock, BarChart3 } from 'lucide-react';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('dashboard');

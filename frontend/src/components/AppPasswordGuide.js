@@ -10,11 +10,9 @@ import {
   ArrowLeft,
   ExternalLink,
   Copy,
-  Eye,
   AlertTriangle,
   Info
 } from 'lucide-react';
-import { toast } from 'react-toastify';
 
 const AppPasswordGuide = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(0);
