@@ -1,7 +1,7 @@
 {
   "name": "bulkmailer-monorepo",
   "version": "1.0.0",
-  "description": "BulkMailer - Professional Email Campaign Platform",
+  "description": "BulkMailer - Professional Email Campaign Platform with separated frontend and backend",
   "main": "index.js",
   "scripts": {
     "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
@@ -14,8 +14,18 @@
     "install:all": "npm run backend:install && npm run frontend:install",
     "build": "npm run frontend:build",
     "start": "npm run backend:start",
-    "deploy:prepare": "npm run install:all && npm run build"
+    "deploy:prepare": "npm run install:all && npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git"
+  },
+  "author": "Tushar Gidde",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/TusharGidde/MailSender/issues"
+  },
+  "homepage": "https://github.com/TusharGidde/MailSender#readme",
   "keywords": [
     "email",
     "bulk-email",
@@ -24,8 +34,6 @@
     "nodejs",
     "mongodb"
   ],
-  "author": "Your Name",
-  "license": "MIT",
   "devDependencies": {
     "concurrently": "^8.2.0"
   }
