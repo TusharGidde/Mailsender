@@ -16,7 +16,7 @@ import {
   Send,
   Eye
 } from 'lucide-react';
-import axios from 'axios';
+import api from '../config/api';
 
 const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
   const [stats, setStats] = useState({
@@ -32,12 +32,12 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
 
   useEffect(() => {
     fetchDashboardData();
-  }, [selectedTimeframe]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [selectedTimeframe]);
 
   const fetchDashboardData = async () => {
     try {
       // Simulate API call - replace with actual endpoint
-      const response = await axios.get(`/api/dashboard/stats?timeframe=${selectedTimeframe}`);
+      const response = await api.get(`/api/dashboard/stats?timeframe=${selectedTimeframe}`);
       setStats(response.data);
     } catch (error) {
       // Mock data for demonstration

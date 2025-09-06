@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../config/api';
 import { toast } from 'react-toastify';
 
 const EmailForm = () => {
@@ -39,7 +39,7 @@ const EmailForm = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/emails/send', {
+      const response = await api.post('/api/emails/send', {
         subject: formData.subject,
         message: formData.message,
         emails: emailList,

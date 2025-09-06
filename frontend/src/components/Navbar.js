@@ -8,6 +8,10 @@ const Navbar = ({ onAuthClick }) => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
+  const dashboard = () => {
+    navigate('/dashboard')
+  }
+
   const handleLogoClick = () => {
     navigate('/');
   };
@@ -18,7 +22,7 @@ const Navbar = ({ onAuthClick }) => {
       animate={{ y: 0 }}
       className="bg-gray-900/95 backdrop-blur-md border-b border-gray-800 sticky top-0 z-40"
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-8 ">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <motion.div
@@ -51,6 +55,14 @@ const Navbar = ({ onAuthClick }) => {
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Logout</span>
+                </button>
+
+                <button
+                  onClick={dashboard}
+                  className=" text-white bg-blue-700 p-2 rounded-lg"
+                >
+                  
+                  <span>Dashboard</span>
                 </button>
               </>
             ) : (

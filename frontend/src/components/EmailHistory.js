@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../config/api';
 
 const EmailHistory = () => {
   const [history, setHistory] = useState([]);
@@ -11,7 +11,7 @@ const EmailHistory = () => {
 
   const fetchHistory = async () => {
     try {
-      const response = await axios.get('/api/emails/history');
+      const response = await api.get('/api/emails/history');
       setHistory(response.data);
     } catch (error) {
       console.error('Failed to fetch history:', error);

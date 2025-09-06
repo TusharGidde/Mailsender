@@ -28,51 +28,53 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-900">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
         <div className="max-w-7xl mx-auto">
           {/* Tab Navigation */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex justify-center mb-8"
+            className="flex justify-center mb-4 sm:mb-8 overflow-x-auto"
           >
-            <div className="bg-gray-800 border border-gray-700 rounded-xl p-1">
+            <div className="bg-gray-800 border border-gray-700 rounded-xl p-1 flex flex-nowrap min-w-max sm:min-w-0">
               <button
                 onClick={() => setActiveTab('dashboard')}
-                className={`px-8 py-3 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-3 sm:px-6 lg:px-8 py-2 sm:py-3 m-0.5 sm:m-1 rounded-lg font-medium transition-all duration-200 text-xs sm:text-sm whitespace-nowrap ${
                   activeTab === 'dashboard'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
                 }`}
               >
-                <BarChart3 className="w-4 h-4 inline mr-2" />
-                Dashboard
+                <BarChart3 className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Dashboard</span>
+                <span className="sm:hidden">Stats</span>
               </button>
               <button
                 onClick={() => setActiveTab('send')}
-                className={`px-8 py-3 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-3 sm:px-6 lg:px-8 py-2 sm:py-3 m-0.5 sm:m-1 rounded-lg font-medium transition-all duration-200 text-xs sm:text-sm whitespace-nowrap ${
                   activeTab === 'send'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
                 }`}
               >
-                <Mail className="w-4 h-4 inline mr-2" />
-                Send Emails
+                <Mail className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Send Emails</span>
+                <span className="sm:hidden">Send</span>
               </button>
               <button
                 onClick={() => setActiveTab('config')}
-                className={`px-8 py-3 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-3 sm:px-6 lg:px-8 py-2 sm:py-3 m-0.5 sm:m-1 rounded-lg font-medium transition-all duration-200 text-xs sm:text-sm whitespace-nowrap ${
                   activeTab === 'config'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
                 }`}
               >
-                <Settings className="w-4 h-4 inline mr-2" />
+                <Settings className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 
                 Email Settings
               </button>
               <button
                 onClick={() => setActiveTab('history')}
-                className={`px-8 py-3 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-8 py-3 m-1 rounded-lg font-medium transition-all duration-200 ${
                   activeTab === 'history'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
@@ -146,13 +148,7 @@ const AppContent = () => {
       <Routes>
         <Route 
           path="/" 
-          element={
-            isAuthenticated ? (
-              <Navigate to="/dashboard" replace />
-            ) : (
-              <LandingPage onGetStarted={() => setShowAuthModal(true)} />
-            )
-          } 
+          element={<LandingPage onGetStarted={() => setShowAuthModal(true)} />}
         />
         <Route 
           path="/dashboard" 

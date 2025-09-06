@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User, Server, Shield, CheckCircle, AlertCircle, Eye, EyeOff } from 'lucide-react';
-import axios from 'axios';
+import api from '../config/api';
 import { toast } from 'react-toastify';
 
 const EmailConfig = ({ onConfigured, onShowGuide }) => {
@@ -23,7 +23,7 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
 
   const checkExistingConfig = async () => {
     try {
-      const response = await axios.get('/api/emails/config');
+      const response = await api.get('/api/emails/config');
       if (response.data.isConfigured) {
         setIsConfigured(true);
         setConfig(prev => ({
@@ -49,7 +49,7 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
     if (isConfigured && !config.senderPassword) {
       setTesting(true);
       try {
-        const response = await axios.get('/api/emails/test');
+        const response = await api.get('/api/emails/test');
         
         if (response.data.success) {
           toast.success('Email configuration verified successfully!');
@@ -71,8 +71,8 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
     setTesting(true);
     try {
       // First save the config, then test
-      await axios.post('/api/emails/config', config);
-      const response = await axios.get('/api/emails/test');
+      await api.post('/api/emails/config', config);
+      const response = await api.get('/api/emails/test');
       
       if (response.data.success) {
         toast.success('Email configuration verified successfully!');
@@ -97,7 +97,7 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
       
       setLoading(true);
       try {
-        const response = await axios.post('/api/emails/config', configToSend);
+        const response = await api.post('/api/emails/config', configToSend);
         
         if (response.data.success) {
           toast.success('Email configuration updated successfully!');
@@ -118,7 +118,7 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
 
     setLoading(true);
     try {
-      const response = await axios.post('/api/emails/config', config);
+      const response = await api.post('/api/emails/config', config);
       
       if (response.data.success) {
         toast.success('Email configuration saved successfully!');
