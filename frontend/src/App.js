@@ -69,8 +69,9 @@ const Dashboard = () => {
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
                 }`}
               >
-                <Settings className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 
-                Email Settings
+                <Settings className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" />
+                <span className="hidden sm:inline">Email Settings</span>
+                <span className="sm:hidden">Settings</span>
               </button>
               <button
                 onClick={() => setActiveTab('history')}
