@@ -134,14 +134,14 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-8">
+    <div className="max-w-2xl mx-auto p-4 sm:p-6 lg:p-8">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="bg-gray-800 border border-gray-700 rounded-2xl shadow-xl overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-6 text-white">
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-4 sm:p-6 text-white">
           <div className="flex items-center space-x-3">
             <div className="bg-white/20 p-3 rounded-full">
               <Mail className="w-6 h-6" />
@@ -197,8 +197,8 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
 
         {/* Form */}
         <div className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
                   Your Email Address
@@ -260,7 +260,7 @@ const EmailConfig = ({ onConfigured, onShowGuide }) => {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-300 mb-2">
                   SMTP Host

@@ -93,7 +93,7 @@ const LandingPage = ({ onGetStarted }) => {
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20"></div>
-        <div className="relative container mx-auto px-4 py-20">
+        <div className="relative container mx-auto px-4 py-12 sm:py-20">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ const LandingPage = ({ onGetStarted }) => {
               #1 Bulk Email Solution
             </motion.div>
             
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-6">
               Send{' '}
               <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                 Thousands
@@ -134,14 +134,14 @@ const LandingPage = ({ onGetStarted }) => {
             >
               <button
                 onClick={onGetStarted}
-                className="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 flex items-center"
+                className="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:shadow-2xl hover:shadow-blue-500/25 transition-all duration-300 flex items-center justify-center w-full sm:w-auto"
               >
                 Get Started Free
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </button>
               
-              <button className="text-gray-300 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-800 border border-gray-700 transition-colors flex items-center">
-                <Clock className="w-5 h-5 mr-2" />
+              <button className="text-gray-300 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:bg-gray-800 border border-gray-700 transition-colors flex items-center justify-center w-full sm:w-auto">
+                <Clock className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                 Watch Demo
               </button>
             </motion.div>
@@ -164,7 +164,7 @@ const LandingPage = ({ onGetStarted }) => {
       {/* Stats Section */}
       <section className="py-16 bg-gray-800">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             {stats.map((stat, index) => (
               <motion.div
                 key={index}

@@ -105,7 +105,7 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -127,7 +127,7 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
         {quickActions.map((action, index) => (
           <motion.button
             key={index}
@@ -135,34 +135,34 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
             onClick={action.action}
-            className="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500 transition-all duration-300 group text-left"
+            className="bg-gray-800 border border-gray-700 rounded-xl p-3 sm:p-6 hover:border-blue-500 transition-all duration-300 group text-left"
           >
             <div className={`bg-gradient-to-r ${action.color} p-3 rounded-lg inline-block mb-4 group-hover:scale-110 transition-transform`}>
               {action.icon}
             </div>
-            <h3 className="text-white font-semibold mb-2">{action.title}</h3>
-            <p className="text-gray-400 text-sm">{action.description}</p>
+            <h3 className="text-white font-semibold mb-2 text-sm sm:text-base">{action.title}</h3>
+            <p className="text-gray-400 text-xs sm:text-sm hidden sm:block">{action.description}</p>
           </motion.button>
         ))}
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500 transition-colors"
+          className="bg-gray-800 border border-gray-700 rounded-xl p-3 sm:p-6 hover:border-blue-500 transition-colors"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-400 text-sm">Total Sent</p>
-              <p className="text-2xl font-bold text-white">{stats.totalSent.toLocaleString()}</p>
+              <p className="text-gray-400 text-xs sm:text-sm">Total Sent</p>
+              <p className="text-lg sm:text-2xl font-bold text-white">{stats.totalSent.toLocaleString()}</p>
             </div>
-            <Mail className="w-8 h-8 text-blue-500" />
+            <Mail className="w-6 h-6 sm:w-8 sm:h-8 text-blue-500" />
           </div>
           <div className="mt-4 flex items-center">
             <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-            <span className="text-green-500 text-sm">+12% from last period</span>
+            <span className="text-green-500 text-xs sm:text-sm">+12% from last period</span>
           </div>
         </motion.div>
 
@@ -260,7 +260,7 @@ const InteractiveDashboard = ({ onTabChange, onShowGuide }) => {
       </div>
 
       {/* Recent Campaigns */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

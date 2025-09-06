@@ -75,13 +75,13 @@ const Dashboard = () => {
               </button>
               <button
                 onClick={() => setActiveTab('history')}
-                className={`px-8 py-3 m-1 rounded-lg font-medium transition-all duration-200 ${
+                className={`px-3 sm:px-6 lg:px-8 py-2 sm:py-3 m-0.5 sm:m-1 rounded-lg font-medium transition-all duration-200 text-xs sm:text-sm whitespace-nowrap ${
                   activeTab === 'history'
                     ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
                     : 'text-gray-400 hover:text-white hover:bg-gray-700'
                 }`}
               >
-                <Clock className="w-4 h-4 inline mr-2" />
+                <Clock className="w-3 h-3 sm:w-4 sm:h-4 inline mr-1 sm:mr-2" />
                 History
               </button>
             </div>

@@ -72,8 +72,8 @@ const EmailForm = () => {
   };
 
   return (
-    <div className="p-8">
-      <form onSubmit={handleSubmit} className="space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8">
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
         <div>
           <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
             Email Subject
@@ -84,7 +84,7 @@ const EmailForm = () => {
             name="subject"
             value={formData.subject}
             onChange={handleChange}
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+            className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 text-sm sm:text-base"
             placeholder="Enter email subject"
           />
         </div>
@@ -98,8 +98,8 @@ const EmailForm = () => {
             name="message"
             value={formData.message}
             onChange={handleChange}
-            rows={6}
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+            rows={4}
+            className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 text-sm sm:text-base sm:rows-6"
             placeholder="Enter your email message"
           />
         </div>
@@ -113,8 +113,8 @@ const EmailForm = () => {
             name="emails"
             value={formData.emails}
             onChange={handleChange}
-            rows={8}
-            className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+            rows={6}
+            className="w-full px-3 sm:px-4 py-2 sm:py-3 bg-gray-700 border border-gray-600 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400 text-sm sm:text-base sm:rows-8"
             placeholder="user1@example.com&#10;user2@example.com&#10;user3@example.com"
           />
           <p className="text-sm text-gray-400 mt-1">
@@ -125,7 +125,7 @@ const EmailForm = () => {
         <button
           type="submit"
           disabled={loading}
-          className={`w-full py-3 px-4 rounded-lg font-medium text-white transition-colors ${
+          className={`w-full py-3 sm:py-4 px-4 sm:px-6 rounded-lg font-medium text-white transition-colors text-sm sm:text-base ${
             loading
               ? 'bg-gray-600 cursor-not-allowed'
               : 'bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800'
